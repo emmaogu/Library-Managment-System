@@ -30,8 +30,12 @@ def add_book(library):
     isbn = input("ISBN: ")
     title = input("Title: ")
     author = input("Author: ")
-    year = int(input("Year: "))
-    library.add_book(Book(isbn, title, author, year))
+    year_text = input("Year: ").strip()
+    # Check the year is a number first, so the user sees a clear message
+    # instead of Python's "invalid literal for int()" error.
+    if not year_text.isdigit():
+        raise ValueError("Year must be a whole number, for example 2019.")
+    library.add_book(Book(isbn, title, author, int(year_text)))
     print("Book added.")
 
 
